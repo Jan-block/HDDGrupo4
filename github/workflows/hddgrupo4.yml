@@ -1,0 +1,37 @@
+name: HDDGrupo4
+
+"on":
+  push:
+    branches: [main]
+
+env:
+  GRUPO: "Grupo 4 - Herramientas de Desarrollo"
+  CURSO: "Herramientas de Desarrollo"
+  DESPEDIDA: "true"
+
+jobs:
+  mensajes:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Prueba de mensajes
+        run: echo "¡Hola, Grupo 4! Este es el workflow del Proyecto Final de Herramientas de Desarrollo."
+
+      - name: Variables creada en el workflow
+        run: |
+          echo "Variable GRUPO: $GRUPO"
+          echo "Variable CURSO: $CURSO"
+          echo "Variable DESPEDIDA: $DESPEDIDA"
+
+      - name: Variables del entorno del Github Actions
+        run: |
+          echo "Repositorio: ${{ github.repository }}"
+          echo "Dueño del repositorio: ${{ github.repository_owner }}"
+          echo "Rama que activó el workflow: ${{ github.ref_name }}"
+
+      - name: Con Despedida
+        if: env.DESPEDIDA == 'true'
+        run: echo "¡Hasta luego, Grupo 4! Fin del workflow."
+
+      - name: Sin despedida
+        if: env.DESPEDIDA == 'false'
+        run: echo "Este mensaje no debe imprimirse porque DESPEDIDA es true."
